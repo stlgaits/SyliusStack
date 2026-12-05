@@ -57,6 +57,27 @@ bin/switch-admin-theme                      # shows the current settings and the
 A setting left out keeps its current value. The script enables ShadcnAdminUi if needed; switching back to Bootstrap
 resets both settings.
 
+### Running the test applications of the admin UI packages
+
+Each package under `src/` is tested on its own, with its own `vendor/` directory (as on the CI), against a small test
+application in `src/<Package>/tests/Functional/.application`. The `Makefile` installs the dependencies and builds the
+assets for you (run `make` to list every target):
+
+```bash
+make test-app-shadcn      # http://127.0.0.1:8001/admin (login: admin / admin), SQLite database with sample books
+make test-app-bootstrap   # http://127.0.0.1:8002/books
+make test-apps-stop       # stops both servers
+
+make test-shadcn          # runs the ShadcnAdminUi test suite
+make test-bootstrap       # runs the BootstrapAdminUi test suite
+```
+
+`make test-app-shadcn` recreates the SQLite database of the test application on each run. The `install` targets run
+`composer update` inside the package, as the CI does (the package lock files are not committed).
+
+The servers need the [Symfony CLI](https://symfony.com/download). Change the ports with `SHADCN_PORT=...` or
+`BOOTSTRAP_PORT=...`.
+
 🤝 Community
 ------------
 

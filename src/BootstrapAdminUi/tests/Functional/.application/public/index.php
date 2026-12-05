@@ -13,6 +13,10 @@ declare(strict_types=1);
 
 use TestApplication\Sylius\BootstrapAdminUi\Kernel;
 
+$_SERVER['APP_RUNTIME_OPTIONS'] = [
+    'project_dir' => dirname(__DIR__),
+];
+
 if (file_exists(dirname(__DIR__, 4) . '/vendor/autoload_runtime.php')) {
     require_once dirname(__DIR__, 4) . '/vendor/autoload_runtime.php';
 } else {
